@@ -1,0 +1,19 @@
+action.yml
+  s_329b6e8d859a60::t_9f58114e640b77 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "90b61b6cc5354c1a4775af2c975955b7ef2d4baf",
+  "prompts": {},
+  "sessions": {
+    "s_329b6e8d859a60": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cc1f301f-765a-46a8-9160-a6005cc5238e",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Sebastian Messingfeld <sebastian@messeb.com>"
+    }
+  }
+}
