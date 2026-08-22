@@ -1,0 +1,98 @@
+test/make-fixture.sh
+  s_c1c155a86b18cb::t_818840207b5005 23
+  s_c1c155a86b18cb::t_62af84ec03ab20 20-22
+  s_c1c155a86b18cb::t_38c719a5548e49 24-26
+README.md
+  s_c1c155a86b18cb::t_d3274dd5035419 44
+  s_329b6e8d859a60::t_75cfa46073e2aa 3-6,158-183
+  s_c1c155a86b18cb::t_e3645a671b258c 119-135
+  s_c1c155a86b18cb::t_76461718c183dd 97
+  s_c1c155a86b18cb::t_a6b90ad0c8918c 100
+  s_c1c155a86b18cb::t_505d9e03a7bb0b 49-56
+  s_329b6e8d859a60::t_125986914ec65b 1-2,7-43,45-48,57-96,98-99,101-118,136-157
+.gitignore
+  s_329b6e8d859a60::t_47eeaa6497b732 1-20
+.github/release.yml
+  s_329b6e8d859a60::t_c6b68a6bc1653d 1-30
+.github/workflows/release.yml
+  s_329b6e8d859a60::t_46c09f12b76e41 1-37
+.github/ISSUE_TEMPLATE/bug_report.yml
+  s_329b6e8d859a60::t_f5edac3cc352c8 1-84
+SUPPORT.md
+  s_329b6e8d859a60::t_664d1e1319a40c 1-28
+CODE_OF_CONDUCT.md
+  s_329b6e8d859a60::t_664d1e1319a40c 1-38
+action.yml
+  s_c1c155a86b18cb::t_988b821d8c2ddf 14,20-24,30,36,46,60
+  s_c1c155a86b18cb::t_a8857f95450e90 37-40
+  s_c1c155a86b18cb::t_7625dfb03e56b3 11-13
+  s_c1c155a86b18cb::t_40e4554b3cede5 15-19
+  s_c1c155a86b18cb::t_1a46cd4a502889 25-29
+  s_c1c155a86b18cb::t_42e7929fed077d 31-35
+  s_c1c155a86b18cb::t_897905f58cbf69 41-45
+  s_c1c155a86b18cb::t_bca7ecb15b7bc9 47-49,57-59
+  s_c1c155a86b18cb::t_5f90eed875fd6d 61-63
+scripts/check-release-build.sh
+  s_c1c155a86b18cb::t_d16bfdd6455348 84-87
+  s_c1c155a86b18cb::t_716b37cd594ff8 17
+  s_c1c155a86b18cb::t_5d5d6496ea2630 234-235
+  s_c1c155a86b18cb::t_676ffd0a3eb3b0 14-16
+  s_c1c155a86b18cb::t_73d4a4d36b855a 18-20,81-83
+  s_c1c155a86b18cb::t_bd47b9950e286c 88-90,231-233
+  s_c1c155a86b18cb::t_398cb0fc7fa052 236-238
+.github/DISCUSSION_TEMPLATE/ideas.yml
+  s_329b6e8d859a60::t_f5edac3cc352c8 1-19
+CHANGELOG.md
+  s_329b6e8d859a60::t_eaa2cd35e9649c 1-11,13-24
+  s_329b6e8d859a60::t_c7f746f06c80f7 12,25-29
+SECURITY.md
+  s_329b6e8d859a60::t_664d1e1319a40c 1-48
+.github/DISCUSSION_TEMPLATE/announcements.yml
+  s_329b6e8d859a60::t_f5edac3cc352c8 1-17
+.github/DISCUSSION_TEMPLATE/q-and-a.yml
+  s_329b6e8d859a60::t_f5edac3cc352c8 1-23
+.github/workflows/test.yml
+  s_329b6e8d859a60::t_7a9da37ffcd2f2 1-85
+CONTRIBUTORS.md
+  s_329b6e8d859a60::t_eaa2cd35e9649c 1-12
+.github/ISSUE_TEMPLATE/feature_request.yml
+  s_329b6e8d859a60::t_f5edac3cc352c8 1-41
+.github/CODEOWNERS
+  s_329b6e8d859a60::t_c6b68a6bc1653d 1-8
+.github/ISSUE_TEMPLATE/config.yml
+  s_329b6e8d859a60::t_c6b68a6bc1653d 1-8
+CONTRIBUTING.md
+  s_329b6e8d859a60::t_eaa2cd35e9649c 1-80
+.github/copilot-instructions.md
+  s_329b6e8d859a60::t_46c09f12b76e41 1-59
+.github/dependabot.yml
+  s_329b6e8d859a60::t_c6b68a6bc1653d 1-17
+.gitattributes
+  s_329b6e8d859a60::t_47eeaa6497b732 1-23
+.github/PULL_REQUEST_TEMPLATE.md
+  s_329b6e8d859a60::t_c6b68a6bc1653d 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "835a2b999c36d20a04a61de580d2bc22542a090e",
+  "prompts": {},
+  "sessions": {
+    "s_329b6e8d859a60": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cc1f301f-765a-46a8-9160-a6005cc5238e",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Sebastian Messingfeld <sebastian@messeb.com>"
+    },
+    "s_c1c155a86b18cb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "da3c8fc2-bd1d-4406-84f1-e3c22ac4f8e2",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Sebastian Messingfeld <sebastian@messeb.com>"
+    }
+  }
+}
