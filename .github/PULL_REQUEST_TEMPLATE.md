@@ -17,7 +17,7 @@ Closes #
 
 - [ ] `shellcheck -S warning scripts/check-release-build.sh test/make-fixture.sh` is clean
 - [ ] Ran against the `release` fixture — still passes
-- [ ] Ran against the `debug` and `dev` fixtures — still fail
+- [ ] Ran against the `debug`, `dev` and `dev-large` fixtures — still fail
 - [ ] Tested against a real app bundle (state the toolchain: )
 
 ## Checklist

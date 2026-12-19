@@ -211,8 +211,12 @@ if [[ -x "$BIN" ]]; then
   # stabs in the symbol table pointing at the .o files — rather than a __DWARF
   # section, so check for both. `strip -S` (what a release profile does)
   # removes them.
+  # Count matches with `grep -c` instead of `grep -q`: -q exits at the first
+  # match, the writing command then dies from SIGPIPE, and with pipefail the
+  # pipeline fails although there was a match.
   DEBUG_HITS=()
-  otool -l "$BIN" 2>/dev/null | grep -q "__DWARF" && DEBUG_HITS+=("__DWARF section")
+  DWARF_COUNT="$(otool -l "$BIN" 2>/dev/null | grep -c "__DWARF" || true)"
+  [[ "${DWARF_COUNT:-0}" -gt 0 ]] && DEBUG_HITS+=("__DWARF section")
   OSO_COUNT="$(nm -ap "$BIN" 2>/dev/null | grep -c ' OSO ' || true)"
   OSO_COUNT="${OSO_COUNT//[[:space:]]/}"
   [[ "${OSO_COUNT:-0}" -gt 0 ]] && DEBUG_HITS+=("$OSO_COUNT debug-map (OSO) entries")
@@ -233,7 +237,8 @@ if [[ -x "$BIN" ]]; then
 
   # A dev build loads its UI from a local dev server; a release build ships the
   # assets inside the bundle and must not reference one.
-  if strings -a "$BIN" 2>/dev/null | grep -Eq "$DEV_SERVER_PATTERN"; then
+  DEV_URL_COUNT="$(strings -a "$BIN" 2>/dev/null | grep -Ec "$DEV_SERVER_PATTERN" || true)"
+  if [[ "${DEV_URL_COUNT:-0}" -gt 0 ]]; then
     fail "dev-server URL matching /$DEV_SERVER_PATTERN/ embedded — this is a DEV build, not release"
   else
     pass "no dev-server URL embedded"

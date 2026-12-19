@@ -1,17 +1,18 @@
 version: 2
-updates:
-  # The action itself is a composite action with no package dependencies —
-  # only the actions used by its own workflows need updating.
-  - package-ecosystem: "github-actions"
-    directory: "/"
+
+# One weekly PR for all updates. The action itself is a composite action with no package
+# dependencies — only the actions used by its own workflows need updating.
+multi-ecosystem-groups:
+  all-dependencies:
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
-    reviewers:
-      - "messeb"
-    labels:
-      - "dependencies"
-      - "automated"
+    open-pull-requests-limit: 1
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: "all-dependencies"
     commit-message:
       prefix: "chore"
       include: "scope"

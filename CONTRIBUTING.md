@@ -12,12 +12,12 @@ cd check-macos-release-build-action
 
 # Build a fixture bundle and run the script against it
 mkdir -p build
-test/make-fixture.sh release build     # also: debug, dev
+test/make-fixture.sh release build     # also: debug, dev, dev-large
 scripts/check-release-build.sh build/Fixture.app
 ```
 
 `test/make-fixture.sh <kind> <dir>` produces a minimal `.app` in a known-good (`release`) or
-known-bad (`debug`, `dev`) shape. The `release` fixture must pass; the other two must fail.
+known-bad (`debug`, `dev`, `dev-large`) shape. The `release` fixture must pass; the others must fail.
 
 Run the linter the CI runs:
 
@@ -57,7 +57,10 @@ not its distribution credentials.
 
 ### Shell
 
-- `bash`, `set -euo pipefail`, `shellcheck` clean at `-S warning`
+- `bash`, `shellcheck` clean at `-S warning`
+- `scripts/check-release-build.sh` uses `set -uo pipefail` without `-e`, so that a failed check
+  doesn't stop the run. Never end a pipeline with `grep -q`: with `pipefail` it can report "no
+  match" although there is one. Count with `grep -c` instead
 - Every input has an environment-variable equivalent documented in the script header
 - Use `pass` / `fail` / `warn` so results land in the annotations *and* the job summary
 - Never `exit` from inside a check — accumulate into `FAIL`/`WARN` so a run reports everything

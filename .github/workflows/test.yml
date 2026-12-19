@@ -9,27 +9,31 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   fixtures:
-    name: ${{ matrix.kind }} fixture
-    runs-on: macos-latest
+    name: ${{ matrix.fixture.kind }} fixture on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - kind: release
-            expect: pass
-          - kind: debug
-            expect: fail
-          - kind: dev
-            expect: fail
+        # The latest macOS image and the image with the newest Xcode
+        os: [macos-latest, xcode-27]
+        fixture:
+          - { kind: release, expect: pass }
+          - { kind: debug, expect: fail }
+          - { kind: dev, expect: fail }
+          - { kind: dev-large, expect: fail }
     steps:
       - uses: actions/checkout@v7
 
-      - name: Build ${{ matrix.kind }} fixture
+      - name: Build ${{ matrix.fixture.kind }} fixture
         run: |
           mkdir -p build
-          bash test/make-fixture.sh "${{ matrix.kind }}" build
+          bash test/make-fixture.sh "${{ matrix.fixture.kind }}" build
 
       - name: Run action
         id: check
@@ -44,7 +48,7 @@ jobs:
       - name: Assert expected result
         env:
           GOT: ${{ steps.check.outputs.result }}
-          WANT: ${{ matrix.expect }}
+          WANT: ${{ matrix.fixture.expect }}
         run: |
           echo "result=$GOT (expected $WANT)"
           [[ "$GOT" == "$WANT" ]] || { echo "::error::expected $WANT, got $GOT"; exit 1; }

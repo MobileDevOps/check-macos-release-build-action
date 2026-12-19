@@ -3,16 +3,18 @@
 # make-fixture.sh — build a minimal macOS .app used to exercise
 # scripts/check-release-build.sh in CI and locally.
 #
-# Usage: test/make-fixture.sh <release|debug|dev> <output-dir>
+# Usage: test/make-fixture.sh <release|debug|dev|dev-large> <output-dir>
 #
 #   release  stripped, optimized, no dev-server URL   -> expected to pass
 #   debug    -g with DWARF and unstripped symbols     -> expected to fail
 #   dev      stripped but embeds the dev-server URL   -> expected to fail
+#   dev-large  like dev, but with several MB of strings after the URL, as in a
+#              real app                               -> expected to fail
 
 set -euo pipefail
 
-KIND="${1:?usage: make-fixture.sh <release|debug|dev> <output-dir>}"
-OUT="${2:?usage: make-fixture.sh <release|debug|dev> <output-dir>}"
+KIND="${1:?usage: make-fixture.sh <release|debug|dev|dev-large> <output-dir>}"
+OUT="${2:?usage: make-fixture.sh <release|debug|dev|dev-large> <output-dir>}"
 
 APP="$OUT/Fixture.app"
 rm -rf "$APP"
@@ -20,7 +22,7 @@ mkdir -p "$APP/Contents/MacOS"
 
 SRC="$(mktemp -t fixture).c"
 case "$KIND" in
-  dev) URL_LINE='const char *dev_url = "http://localhost:5173";' ;;
+  dev|dev-large) URL_LINE='const char *dev_url = "http://localhost:5173";' ;;
   *)   URL_LINE='const char *dev_url = "app://localhost";' ;;
 esac
 cat >"$SRC" <<EOF
@@ -30,6 +32,13 @@ static int helper_one(int a) { return a * 3; }
 static int helper_two(int a) { return helper_one(a) + 7; }
 int main(void) { printf("%s %d\n", dev_url, helper_two(2)); return 0; }
 EOF
+if [[ "$KIND" == "dev-large" ]]; then
+  {
+    echo 'const char *padding[] = {'
+    awk 'BEGIN { for (i = 0; i < 100000; i++) printf "\"padding string number %d\",\n", i }'
+    echo '};'
+  } >>"$SRC"
+fi
 
 BIN="$APP/Contents/MacOS/Fixture"
 case "$KIND" in

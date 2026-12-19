@@ -8,7 +8,7 @@ consistent bundle metadata. Signing and notarization are explicitly out of scope
 
 ## Tech stack
 
-- Bash 3.2+ (the macOS system bash), `set -euo pipefail`
+- Bash 3.2+ (the macOS system bash); the check script uses `set -uo pipefail` without `-e`
 - macOS toolchain: `lipo`, `otool`, `nm`, `strings`, `codesign`, `/usr/libexec/PlistBuddy`,
   `hdiutil` (for `.dmg`)
 - GitHub Actions composite action (`action.yml`) — no Node, no bundled dependencies
@@ -22,9 +22,9 @@ consistent bundle metadata. Signing and notarization are explicitly out of scope
 - `scripts/check-release-build.sh` — all check logic; runs standalone on a dev machine and as the
   action's engine. Emits annotations, `GITHUB_OUTPUT` values, and a `GITHUB_STEP_SUMMARY` table
   only when the corresponding `GITHUB_*` vars are set
-- `test/make-fixture.sh <release|debug|dev> <dir>` — builds a minimal `.app` in a known-good or
+- `test/make-fixture.sh <release|debug|dev|dev-large> <dir>` — builds a minimal `.app` in a known-good or
   known-bad shape
-- `.github/workflows/test.yml` — runs the action against all three fixtures and asserts verdicts
+- `.github/workflows/test.yml` — runs the action against all fixtures and asserts verdicts
 
 ## Conventions
 
@@ -47,10 +47,12 @@ scripts/check-release-build.sh build/Fixture.app
 shellcheck -S warning scripts/check-release-build.sh test/make-fixture.sh
 ```
 
-The `release` fixture must pass; `debug` and `dev` must fail.
+The `release` fixture must pass; `debug`, `dev` and `dev-large` must fail.
 
 ## Non-obvious context
 
+- Never end a pipeline with `grep -q`: it exits at the first match, the writing command dies from
+  SIGPIPE, and `pipefail` turns the match into "no match" for large binaries. Use `grep -c`
 - Debug info on macOS is usually an OSO debug *map* in the symbol table, not a `__DWARF` section —
   both are checked
 - Auto-detection uses `-prune` so helper `.app` bundles nested inside the main bundle cannot

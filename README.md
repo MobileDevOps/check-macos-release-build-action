@@ -1,3 +1,5 @@
+![Check macOS Release Build: make sure you ship a release build, not a debug build](docs/social.png)
+
 # Check macOS Release Build
 
 [![Test action](https://github.com/MobileDevOps/check-macos-release-build-action/actions/workflows/test.yml/badge.svg)](https://github.com/MobileDevOps/check-macos-release-build-action/actions/workflows/test.yml)
@@ -35,7 +37,7 @@ jobs:
   verify:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # ... build your app ...
 
@@ -149,12 +151,12 @@ Every input has an environment-variable equivalent — see the header of the scr
 
 ```bash
 mkdir -p build
-test/make-fixture.sh release build     # also: debug, dev
+test/make-fixture.sh release build     # also: debug, dev, dev-large
 scripts/check-release-build.sh build/Fixture.app
 ```
 
 `test/make-fixture.sh` builds a minimal `.app` in a known-good or known-bad shape; the workflow in
-`.github/workflows/test.yml` runs the action against all three and asserts the expected verdict.
+`.github/workflows/test.yml` runs the action against all of them and asserts the expected verdict.
 
 ## Contributing
 
