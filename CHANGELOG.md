@@ -7,6 +7,8 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-19
+
 ### Fixed
 
 - Dev builds with a large main binary no longer pass the dev-server URL check. The check found the
@@ -39,5 +41,6 @@ adheres to [Semantic Versioning](https://semver.org/).
 - Community health files, issue/PR/discussion templates, `CODEOWNERS`, Dependabot config, and a
   release workflow that moves the floating major tag.
 
-[Unreleased]: https://github.com/MobileDevOps/check-macos-release-build-action/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/MobileDevOps/check-macos-release-build-action/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/MobileDevOps/check-macos-release-build-action/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/MobileDevOps/check-macos-release-build-action/releases/tag/v1.0.0
